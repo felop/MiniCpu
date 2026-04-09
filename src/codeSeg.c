@@ -136,11 +136,13 @@ int handle_instruction(CPU *cpu, Instruction *instr, void *src, void *dest) // s
         ZF_val = (int*)hashmap_get(cpu->context, "ZF");
         assert(ZF_val);
         if (*ZF_val == 1) *IP_val = *destInt;
+        *IP_val += 1;
     }
     else if (strcmp(mnemo, "JNZ") == 0) {
         ZF_val = (int*)hashmap_get(cpu->context, "ZF");
         assert(ZF_val);
         if (*ZF_val == 0) *IP_val = *destInt;
+        *IP_val += 1;
     }
     else if (strcmp(mnemo, "HALT") == 0) {
         Segment *seg = (Segment*)hashmap_get(cpu->memory_handler->allocated, "CS");

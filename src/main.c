@@ -10,13 +10,18 @@
 #include "cpu.h"
 #include "codeSeg.h"
 
-int main(void) {
+int main(int argc, char* argv[]) {
     printf("\n\n");
 
     // Initialisation du CPU et parsing du fichier pseudo assembleur
     CPU *cpu = cpu_init(1024);
     assert(cpu);
-    ParserResult *parsedFile = parse("test.asm");
+    ParserResult *parsedFile;
+    if (argc == 1) {
+        parsedFile = parse("fibo.asm");
+    } else {
+        parsedFile = parse(argv[1]);
+    }
 
     // Allocation des variables et affichage des instructions
     allocate_variables(cpu, parsedFile->data_instruction, parsedFile->data_count);

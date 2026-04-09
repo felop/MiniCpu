@@ -141,6 +141,7 @@ ParserResult *parse(const char *filename)
     char line[1024];
     while (fgets(line, sizeof(line), fp) != NULL) {
         line[strcspn(line, "\n")] = '\0';
+        remove_comments(line);
         char *ptr = line;
         
         while (*ptr && isspace(*ptr)) {
@@ -186,6 +187,21 @@ ParserResult *parse(const char *filename)
     fclose(fp);
     Pyellow();printf("%s parsed : ", filename);Preset();printf("%d instructions\n", result->code_count);
     return result;
+}
+
+// Supprime les commentaires (après ';')
+void remove_comments(char *line)
+{
+    char *comment = strchr(line, ';');
+    if (comment) {
+        *comment = '\0';
+        // Enlève les espaces qui précédaient le ';'
+        char *end = comment - 1;
+        while (end >= line && (*end == ' ' || *end == '\t')) {
+            *end = '\0';
+            end--;
+        }
+    }
 }
 
 // Supprime un élément de type ParserResult

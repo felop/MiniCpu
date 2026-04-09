@@ -27,6 +27,7 @@ typedef struct {
 Instruction     *parse_data_instruction(const char *line, HashMap *memory_locations, int *addr_disp);
 Instruction     *parse_code_instruction(const char *line, HashMap *labels, int code_count);
 ParserResult    *parse(const char *filename);
+void    remove_comments(char *line);
 void    free_parser_result(ParserResult *result);
 void    free_instruction(Instruction *instr);
 
